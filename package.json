@@ -1,6 +1,6 @@
 {
   "name": "web-scrape",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "CLI-first website scrape + browser fetch with SSRF/robots guards and optional CapSolver Cloudflare clears. Thin MCP adapter included.",
   "type": "module",
   "license": "Apache-2.0",

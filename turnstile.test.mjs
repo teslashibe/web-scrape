@@ -221,6 +221,8 @@ test("solveTurnstileWithProvider falls back once to AntiCloudflareTask when CapS
       assert.equal(body.task.type, "AntiCloudflareTask");
       assert.equal(body.task.proxy, "socks5:p.webshare.io:80:user-rotate:pass");
       assert.equal(body.task.websiteKey, undefined);
+      // CapSolver rejects AntiCloudflareTask `html` with "invalid html".
+      assert.equal(body.task.html, undefined);
       return { ok: true, json: async () => ({ errorId: 0, taskId: "task-2" }) };
     }
     return {

@@ -353,24 +353,24 @@ export function detectChallenge({ html, headers } = {}) {
     cfMitigated !== "" || CF_INTERSTITIAL_MARKERS.some((m) => lower.includes(m));
   const gated = isChallengeGatePage(body, lower) || cfMitigated !== "";
 
-  // Explicit widget markup on a challenge shell wins even when the page title
-  // is "Just a moment…" (common Cloudflare copy around an embedded widget).
+  // Managed CF "Just a moment…" / cf-mitigated pages need AntiCloudflareTask
+  // even when they embed a Turnstile iframe/widget — CapSolver rejects those
+  // sitekeys as "challenge, not turnstile". Prefer interstitial over widget.
+  if (hasInterstitial) {
+    return Object.freeze({
+      kind: CHALLENGE_KINDS.cloudflare_interstitial,
+      autoClearable: true,
+      sitekey: "",
+    });
+  }
+
+  // Explicit widget markup on a non-interstitial challenge shell.
   // Incidental widgets on content-rich pages are ignored.
   if (hasWidget && gated) {
     return Object.freeze({
       kind: CHALLENGE_KINDS.turnstile,
       autoClearable: true,
       sitekey: extractTurnstileSitekey(body),
-    });
-  }
-
-  // Managed CF challenge pages often embed challenge-platform/turnstile iframes
-  // without a cf-turnstile widget — CapSolver needs AntiCloudflareTask here.
-  if (hasInterstitial) {
-    return Object.freeze({
-      kind: CHALLENGE_KINDS.cloudflare_interstitial,
-      autoClearable: true,
-      sitekey: "",
     });
   }
 

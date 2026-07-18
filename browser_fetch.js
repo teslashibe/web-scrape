@@ -261,11 +261,22 @@ export async function browserFetchURL(input, deps = {}) {
     }
 
     // After a challenge clears, the original HTTP status/headers describe the
-    // challenge response (often 403/503 + cf-mitigated), not the cleared page —
-    // classify the rendered DOM only so a genuinely-cleared page is not rejected.
-    const status = challengeCleared
-      ? classifyResponse({ html })
-      : classifyResponse({ status: httpStatus, headers, html });
+    // challenge response (often 403/503 + cf-mitigated), not the cleared page.
+    // Also: do not re-run classifyHtml's Cloudflare string matchers on the
+    // cleared DOM — real sites (Capterra, Product Hunt, etc.) embed
+    // "cloudflare" / challenge-platform assets in normal pages and would be
+    // false-positive blocked right after a successful CapSolver clear.
+    // Trust detectChallenge: if the clearable challenge is gone, proceed to
+    // extract; only re-classify when a challenge shell is still present.
+    let status;
+    if (challengeCleared) {
+      const stillChallenged = detectChallenge({ html }).kind !== CHALLENGE_KINDS.none;
+      status = stillChallenged
+        ? classifyResponse({ html })
+        : BROWSER_FETCH_STATUSES.ok;
+    } else {
+      status = classifyResponse({ status: httpStatus, headers, html });
+    }
     if (status !== BROWSER_FETCH_STATUSES.ok) {
       // Only a CAPTCHA gate is a candidate for the opt-in same-origin solve;
       // blocked/login/rate/etc. are never "solved" and are returned as-is.
