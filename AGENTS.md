@@ -45,6 +45,7 @@ Warnings may include `turnstile:<code>` — codes are secret-free. Never echo en
 - Opt-in: `WEB_FETCH_TURNSTILE_PROVIDER=capsolver` + `WEB_FETCH_TURNSTILE_API_KEY`.
 - Sticky proxy required for Cloudflare clearance (`WEBSHARE_USERNAME_TEMPLATE={user}-{country}-1`).
 - CapSolver proxy encoding is socks5; do not “fix” that to HTTP.
+- Do not send challenge-page `html` on `AntiCloudflareTask` — CapSolver returns `invalid html`.
 - Budget: hard CF clears often need 30–90s; set `BROWSER_FETCH_TIMEOUT_MS` ≥ 120000 when enabled.
 
 ## Safety

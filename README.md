@@ -86,7 +86,7 @@ Tools:
 | `WEB_SCRAPER_PROXY_URL` | Full proxy URL override |
 | `BROWSER_FETCH_TIMEOUT_MS` | Playwright deadline (default rises when CapSolver+proxy set; max 180s) |
 
-CapSolver `AntiCloudflareTask` is sent as `socks5:host:port:user:pass`. Playwright egress stays HTTP proxy. Never log proxy credentials or API keys.
+CapSolver `AntiCloudflareTask` is sent as `socks5:host:port:user:pass` (no page `html` — CapSolver rejects it as `invalid html`). Playwright egress stays HTTP proxy. Managed “Just a moment…” pages use AntiCloudflareTask even when a Turnstile iframe is present. Never log proxy credentials or API keys.
 
 ## Tests
 

@@ -390,8 +390,9 @@ async function capsolverCreateTask({
     // CapSolver AntiCloudflareTask: sticky proxy required; websiteKey is unused.
     if (proxy) task.proxy = proxy;
     if (userAgent) task.userAgent = userAgent;
-    // Optional challenge HTML helps CapSolver on some managed pages.
-    if (html) task.html = html;
+    // Do NOT send `html`. CapSolver currently rejects page HTML with
+    // ERROR_INVALID_TASK_DATA "invalid html" (empty websiteURL+proxy+UA works).
+    // Callers may still pass html for future providers; it is ignored here.
   } else {
     task.websiteKey = sitekey;
     if (action) task.metadata = { action };

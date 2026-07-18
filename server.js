@@ -30,7 +30,7 @@ import { config, limitsSummary } from "./config.js";
 
 const PORT = Number(process.env.PORT || 8091);
 const PROTOCOL_VERSION = "2024-11-05";
-const SERVER_INFO = { name: "web-scrape", version: "0.1.0" };
+const SERVER_INFO = { name: "web-scrape", version: "0.1.1" };
 
 // JSON-RPC 2.0 error codes (https://www.jsonrpc.org/specification#error_object)
 const codeParseError = -32700;
