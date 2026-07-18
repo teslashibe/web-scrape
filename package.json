@@ -1,0 +1,57 @@
+{
+  "name": "web-scrape",
+  "version": "0.1.0",
+  "description": "CLI-first website scrape + browser fetch with SSRF/robots guards and optional CapSolver Cloudflare clears. Thin MCP adapter included.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teslashibe/web-scrape.git"
+  },
+  "homepage": "https://github.com/teslashibe/web-scrape",
+  "bugs": {
+    "url": "https://github.com/teslashibe/web-scrape/issues"
+  },
+  "bin": {
+    "web-scrape": "./bin/web-scrape.mjs"
+  },
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./server": "./server.js"
+  },
+  "files": [
+    "bin/",
+    "scripts/",
+    "*.js",
+    "Dockerfile",
+    "README.md",
+    "AGENTS.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "serve": "node server.js",
+    "test": "node --test",
+    "validate": "node scripts/validate.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "cli": "node bin/web-scrape.mjs"
+  },
+  "keywords": [
+    "scrape",
+    "browser-fetch",
+    "playwright",
+    "mcp",
+    "cloudflare",
+    "capsolver",
+    "ssrf",
+    "robots"
+  ],
+  "dependencies": {
+    "playwright": "^1.49.0",
+    "undici": "^7.16.0"
+  }
+}

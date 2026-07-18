@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Verify you are human</title>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+  <main>
+    <h1>Are you a robot?</h1>
+    <p>Please complete the security check to access this page. Verify you are human to continue.</p>
+    <form action="/verify" method="post">
+      <div class="g-recaptcha" data-sitekey="6Lc_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"></div>
+      <button type="submit">Submit</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "note": "Curated, version-controlled corpus for the live coverage harness (scripts/live-coverage.mjs, #1153). URLs + category metadata ONLY — never full page HTML (per the ticket non-goals). Keep it small and public. Update process: edit this array, keep one representative URL per `category`, prefer stable public pages, and re-run `WEB_FETCH_LIVE_COVERAGE=1 npm run live-coverage` to confirm the row still resolves. Categories: easy_html (plain server-rendered HTML), js_rendered (content injected by client JS), cloudflare (Cloudflare-fronted / managed interstitial), turnstile (Cloudflare Turnstile widget, incl. JS-injected), recaptcha (reCAPTCHA gate), login_wall (sign-in required).",
+  "categories": [
+    "easy_html",
+    "js_rendered",
+    "cloudflare",
+    "turnstile",
+    "recaptcha",
+    "login_wall"
+  ],
+  "urls": [
+    {
+      "url": "https://example.com/",
+      "category": "easy_html",
+      "note": "IANA's stable public example page — plain server-rendered HTML, always ok."
+    },
+    {
+      "url": "https://www.iana.org/help/example-domains",
+      "category": "easy_html",
+      "note": "Another stable public HTML page for baseline extraction."
+    },
+    {
+      "url": "https://react.dev/",
+      "category": "js_rendered",
+      "note": "Client-rendered docs SPA — content is injected by JS; exercises the render path."
+    },
+    {
+      "url": "https://taostats.io/",
+      "category": "turnstile",
+      "note": "JS-injected Cloudflare Turnstile widget — the baseline this harness/#1158 exists to cover. Expect turnstile_required with no provider."
+    },
+    {
+      "url": "https://nowsecure.nl/",
+      "category": "cloudflare",
+      "note": "Public Cloudflare 'Just a moment…' managed interstitial demo — expect cloudflare_blocked with no provider."
+    },
+    {
+      "url": "https://www.google.com/recaptcha/api2/demo",
+      "category": "recaptcha",
+      "note": "Google's public reCAPTCHA v2 demo page — a captcha gate; expect captcha_required (v2 checkbox is not same-origin solvable)."
+    },
+    {
+      "url": "https://github.com/settings/profile",
+      "category": "login_wall",
+      "note": "Requires sign-in — expect login_required. No credentials or profiles are ever used (AC 7)."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Deterministic robots.txt fixture for protection tests (#1021).
+# Blocks our scraper from /private and /admin but allows the rest, and blocks
+# everything for the generic crawler group.
+
+User-agent: smore-web-scraper
+Disallow: /private
+Disallow: /admin/
+Allow: /private/public-brief
+
+User-agent: *
+Disallow: /

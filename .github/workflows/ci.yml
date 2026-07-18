@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --no-package-lock
+      - run: npm test
+      - run: npm run validate
+      - run: npm run smoke
+      - name: CLI smoke
+        run: |
+          node bin/web-scrape.mjs version
+          node bin/web-scrape.mjs help >/dev/null

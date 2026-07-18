@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Verify you are human</title>
+  <!-- Genuine same-origin loader: the reCAPTCHA Enterprise script is served
+       from google.com (the loader may be google.com), while the site key
+       belongs to this page's origin and the token binds to it. -->
+  <script src="https://www.google.com/recaptcha/enterprise.js?render=6LdEnterprise0AAAAAAAAAAAAAAAAAAAAAAAAAA"></script>
+</head>
+<body>
+  <main>
+    <h1>Verify you are human to continue</h1>
+    <p>Please complete the security check to access this page.</p>
+    <form action="/verify" method="post">
+      <button type="submit">Continue</button>
+    </form>
+  </main>
+  <script>
+    // Invisible/score-based v3 flow: an explicit site key AND action are present
+    // in the genuine page, so the same-origin provider can execute this action.
+    grecaptcha.enterprise.ready(function () {
+      grecaptcha.enterprise.execute('6LdEnterprise0AAAAAAAAAAAAAAAAAAAAAAAAAA', { action: 'submit' });
+    });
+  </script>
+</body>
+</html>
