@@ -130,7 +130,7 @@ function logScrape(input, output, durationMs) {
     summary_len: quality.summaryLen,
     ms: durationMs,
   };
-  console.log(`[web-scraper-sidecar] ${JSON.stringify(line)}`);
+  console.log(`[web-scrape] ${JSON.stringify(line)}`);
 }
 
 function logBrowserFetch(input, output, durationMs) {
@@ -151,7 +151,7 @@ function logBrowserFetch(input, output, durationMs) {
     content_len: typeof output?.content === "string" ? output.content.length : 0,
     ms: durationMs,
   };
-  console.log(`[web-scraper-sidecar] ${JSON.stringify(line)}`);
+  console.log(`[web-scrape] ${JSON.stringify(line)}`);
 }
 
 // readiness performs a CHEAP dependency self-check: the sidecar has no DB; its
